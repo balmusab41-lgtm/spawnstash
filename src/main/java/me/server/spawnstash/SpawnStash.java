@@ -41,7 +41,8 @@ public class SpawnStash extends JavaPlugin implements CommandExecutor, Listener 
 
         Location center;
         if (args.length > 0) {
-            Player target = Bukkit.getPlayer(args[0]);
+            String targetName = args[0];
+            Player target = Bukkit.getPlayer(targetName);
             if (target == null) return true;
             center = target.getLocation().add(target.getLocation().getDirection().setY(0).normalize().multiply(6));
             center.setY(target.getLocation().getY() - 5);
